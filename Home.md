@@ -28,13 +28,13 @@ We are accessing the instance in public subnet, and we are going to access the p
 
 ![image](https://github.com/user-attachments/assets/906f9c15-d6c8-4990-85b0-4245ad75de26)
 
-For the first thing , we will build new cloud environment for our Lab. You can use any CIDR range.
+For the first thing , we will build new cloud environment for our Lab. You can use any _**CIDR range**_.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/VP.png)
 
-As you have seen in diagram, we gonna create two subnets and make sure both are connected to our VPC.
+As you have seen in diagram, we gonna **_create two subnets_** and make sure both are connected to **_our VPC_**.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/two-subnet-create.png)
 
-We need to create route table which will directly navigate to the ### Internet Gateway. 
+We need to create route table which will directly navigate to the **_Internet Gateway_**. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/two%20route%20and%20set%20main%20route%20table.png)
 
 After that we need to connect raw materials we just laterally created. Associated each subnet to their route table. Click on **_route tables_**, click your desire route and **_edit subnet associations_** and choose plus save the association.
