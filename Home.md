@@ -24,7 +24,7 @@ Process Implementation
 ### **1.	Architecture Design**
 I have drawn this diagram in draw.io website. It is pretty simple and user familiar. In the diagram, within my account, I used my IAM user named “Achawlay” in the Singapore region. There are 3 Availability zone and we gonna need only two AZ for this scenario. One public subnet and one private subnet are created in each of the AZs. 
 Here is what we gonna do, 
-We are accessing the instance in public subnet, and we are going to access the private subnet from public instance. Assume that the private instance as a server that should not be access to the Internet but the server still require to use AWS services. This is why we gonna use VPC endpoint which will let you use aws services with Internet connectivity.
+We are accessing the instance in public subnet, and we are going to access the private subnet from public instance. Assume that the private instance as a server that should not be access to the Internet but the server still require to use AWS services. This is why we gonna use VPC endpoint which will let you use aws services without Internet connectivity.
 
 ![image](https://github.com/user-attachments/assets/906f9c15-d6c8-4990-85b0-4245ad75de26)
 
