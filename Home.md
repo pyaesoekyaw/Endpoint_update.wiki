@@ -34,10 +34,10 @@ For the first thing , we will build new cloud environment for our Lab. You can u
 As you have seen in diagram, we gonna **_create two subnets_** and make sure both are connected to **_our VPC_**.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/two-subnet-create.png)
 
-We need to create route table which will directly navigate to the **_Internet Gateway_**. 
+We need to create **_route tables_** which will directly navigate to the **_Internet Gateway_**. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/two%20route%20and%20set%20main%20route%20table.png)
 
-After that we need to connect raw materials we just laterally created. Associated each subnet to their route table. Click on **_route tables_**, click your desire route and **_edit subnet associations_** and choose plus save the association.
+After that we need to connect raw materials we just laterally created. Associated each **_subnet_** to their appropriate **_route table_**. Click on **_route tables_**, click your desire route and **_edit subnet associations_** and choose plus save the association.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/associate%20with%20subnets.png)
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/private%20subnet%20associated.png)
 
