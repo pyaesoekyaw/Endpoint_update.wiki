@@ -98,6 +98,7 @@ Choose your VPC and edit VPC settings.
 
 Check both enable DNS resolution and enable DNS hostnames so that you can create VPC endpoint.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/enable%20dns%20hostnames%20and%20dns%20resolution.png)
+
 Edit security group for incoming subnet range (private subnet range).
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/edit%20inbound%20rule%20of%20endpoint.png)
 Now we see that accessing Internet is denied but managing AWS resource is allowed.
