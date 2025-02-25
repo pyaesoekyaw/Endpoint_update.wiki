@@ -26,8 +26,9 @@ I have drawn this diagram in draw.io website. It is pretty simple and user famil
 Here is what we gonna do, 
 We are accessing the instance in public subnet, and we are going to access the private subnet from public instance. Assume that the private instance as a server that should not be access to the Internet but the server still require to use AWS services. This is why we gonna use VPC endpoint which will let you use aws services without Internet connectivity.
 
-![image](https://github.com/user-attachments/assets/906f9c15-d6c8-4990-85b0-4245ad75de26)
+![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/diagram.png)
 
+### 2.Networking Layer
 For the first thing , we will build new cloud environment for our Lab. You can use any _**CIDR range**_.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/VP.png)
 
@@ -57,6 +58,7 @@ After we set the route table, you can delete default route table which generate 
 Your **_resource map_** of the VPC look like mine, right? Both routes are associated with IGW.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/resource%20map.png)
 
+### 3.Compute Layer
 We will make one instance(ubuntu) inside public subnet. Following diagram show the _**network settings**_ configuration. _**Public IP**_ is crucial because we are going to access from our laptop. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/network%20setting%20of%20Instance%20create.png)
 
@@ -66,6 +68,7 @@ The following diagram illustrates the _**Network settings**_ of the database (in
 For the public instance, make sure you enable **_SSH Inbound Rule_** to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure enable **_SSH Inbound Rule_** from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the _private key_ file manually to the instance.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/copy%20pem%20key%20and.png)
 
+### 4.Accessing Pubic Instance 
 In ubuntu, we use `“vi”` to create and edit the document (private key file). Paste the key inside the file and save it.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/vi%20singapore%20key%20pem.png)
 
@@ -75,12 +78,14 @@ At first, you might think we can access with private key and already configured 
 Guess what , No! It ain’t like the way it is. We need to give _**permission**_ on the document. The command gonna be “`chmod 400 singapore_key.pem`”. And then we can establish a SSH connection to the database.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/permission%20denied%20pem%20key.png)
 
+### 5.Setup Elastic IP on database instance
 **_Even our instance’s subnet connected to Internet Gateway, we couldn’t reach to the Internet without public IP address_**. Initially , we are going to attached _**Elastic IP address**_ with the instance so that we can detach the IP after _**AWS CLI**_ downloaded. **_Create Elastic IP_** and **_attach_** the instance under **_Actions_** tab.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/associate%20EIP%20with%20instance%20-1.png)
 
 Now we see the EIP we create earlier was attached as a **_public IP_** which means we can access the Internet and can also download the AWS CLI. The command would be “  `$ sudo snap install aws-cli –classic` ”. You can check with “ $ `aws –version`”.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/Elastic%20Ip%20confirm%20in%20database%20network%20page.png)
 
+### 6.Configure IAM role 
 AWS ClI requires account level authentication that consists of Secret key and Secret Access key. In order to avoid additional concern, we sometimes assign **_IAM role_** for the Instance so that the instance can access assigned permission on the AWS account without any credential.
 Under the IAM dashboard, Click the **_IAM role_** and **_create a role_** with EC2 read permission.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/create%20iam%20role.png)
@@ -95,6 +100,7 @@ Now, we can read EC2 instance information assigned by IAM role. Don’t forget t
 _**After detaching the Elastic IP, we are no longer access**_ to AWS resource. For this reason, endpoint take a role in this chapter. **_VPC Endpoint_** is a service which allows you to access only AWS services and resources without Internet access. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/after%20EIP%20disassociate.png)
 
+### 7.Impletation of VPC Endpoint
 Create the **_VPC Endpoint_** step by step like the following images.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/endpoint%20create.png)
 
@@ -114,6 +120,7 @@ Choose the subnet where our instance exits. You can create one or more instance 
 Choose desire security group and decide Policy for access permission.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/services%20of%20end%20point-4.png)
 
+### 8.Troubleshooting DNS for VPC Endpoint
 After that we couldn’t create VPC endpoint because our VPC **_doesn’t support DnsSupport and DnsHostnames_**.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/error%20of%20DNS%20support.png)
 
