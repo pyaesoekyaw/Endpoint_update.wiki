@@ -44,7 +44,7 @@ After that we need to connect raw materials we just laterally created. Associate
 I showed you one of the route table and subnet association. You’re going to configure the public route table and subnet association. Create the Internet Gateway and **_attach to our VPC_**.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/attach%20to%20VPC.png)
 
-Internet gateway ensure to access the Internet from public subnet. For that reason, we have to edit the routing table of **_both routes_**. Click on public route, edit and add route to Internet Gateway for any destination 0.0.0.0/0. Click on private route, edit and add route to Internet Gateway for any destination 0.0.0.0/0. Because We are going to need Internet access for downloading _**AWS CLI**_. You might think this is not what private subnet meant. We will cover this case after.
+**_Internet gateway_** ensure to access the Internet from public subnet. For that reason, we have to edit the routing table of **_both routes_**. Click on public route, edit and **_add route_** to Internet Gateway for any destination `0.0.0.0/0`. Click on private route, edit and **_add route_** to Internet Gateway for any destination `0.0.0.0/0`. Because We are going to need Internet access for downloading _**AWS CLI**_. You might think this is not what **_private subnet_** meant. We will cover this case after.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/add%20route%20to%20IGW.png)
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/add%20route%20to%20IGW%202.png)
 
