@@ -63,7 +63,7 @@ We will make one instance(ubuntu) inside public subnet. Following diagram show t
 The following diagram illustrates the _**Network settings**_ of the database (instance of private subnet). We don’t need public IP because we are going to access with our cloud environment, not our laptop directly.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/network%20setting%20of%20database%20Instance%20create.png)
 
-For the public instance, make sure you enable _SSH connection_ policy to the instance from any network. For the database, make sure make sure enable **_SSH connection_** policy from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the private key file manually to the instance.
+For the public instance, make sure you enable _SSH connection_ policy to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure make sure enable **_SSH connection_** policy from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the private key file manually to the instance.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/copy%20pem%20key%20and.png)
 
 In ubuntu, we use `“vi”` to create and edit the document (private key file). Paste the key inside the file and save it.
