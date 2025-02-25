@@ -63,7 +63,7 @@ We will make one instance(ubuntu) inside public subnet. Following diagram show t
 The following diagram illustrates the _**Network settings**_ of the database (instance of private subnet). We don’t need public IP because we are going to access with our cloud environment, not our laptop directly.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/network%20setting%20of%20database%20Instance%20create.png)
 
-For the public instance, make sure you enable _SSH connection_ policy to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure make sure enable **_SSH connection_** policy from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the private key file manually to the instance.
+For the public instance, make sure you enable **_SSH Inbound Rule_** to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure make sure enable **_SSH Inbound Rule_** from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the _private key_ file manually to the instance.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/copy%20pem%20key%20and.png)
 
 In ubuntu, we use `“vi”` to create and edit the document (private key file). Paste the key inside the file and save it.
@@ -72,27 +72,27 @@ In ubuntu, we use `“vi”` to create and edit the document (private key file).
 At first, you might think we can access with private key and already configured group policy of database. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/ssh%20to%20database.png)
 
-Guess what , No! It ain’t like the way it is. We need to give permission on the document. The command gonna be “`chmod 400 singapore_key.pem`”. And then we can establish a SSH connection to the database.
+Guess what , No! It ain’t like the way it is. We need to give _**permission**_ on the document. The command gonna be “`chmod 400 singapore_key.pem`”. And then we can establish a SSH connection to the database.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/permission%20denied%20pem%20key.png)
 
-_ Even our instance’s subnet connected to Internet Gateway, we couldn’t reach to the Internet without public IP address_. Initially , we are going to attached _**Elastic IP address**_ with the instance so that we can detach the IP after AWS CLI downloaded. Create Elastic IP and attach the instance under **_Actions_** tab.
+**_ Even our instance’s subnet connected to Internet Gateway, we couldn’t reach to the Internet without public IP address_**. Initially , we are going to attached _**Elastic IP address**_ with the instance so that we can detach the IP after _**AWS CLI**_ downloaded. **_Create Elastic IP_** and **_attach_** the instance under **_Actions_** tab.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/associate%20EIP%20with%20instance%20-1.png)
 
-Now we see the EIP we create earlier was attached as a public IP which means we can access the Internet and can download the AWS CLI. The command would be “  `$ sudo snap install aws-cli –classic` ”. You can check with “ $ `aws –version`”.
+Now we see the EIP we create earlier was attached as a **_public IP_** which means we can access the Internet and can also download the AWS CLI. The command would be “  `$ sudo snap install aws-cli –classic` ”. You can check with “ $ `aws –version`”.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/Elastic%20Ip%20confirm%20in%20database%20network%20page.png)
 
-AWS Cli require account level authentication that consists of Secret key and secret access key. In order to avoid additional concern, we sometimes assign **_IAM role_** for the Instance so that the instance can access assigned permission on the AWS account without any credential.
+AWS ClI requires account level authentication that consists of Secret key and Secret Access key. In order to avoid additional concern, we sometimes assign **_IAM role_** for the Instance so that the instance can access assigned permission on the AWS account without any credential.
 Under the IAM dashboard, Click the **_IAM role_** and **_create a role_** with EC2 read permission.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/create%20iam%20role.png)
 
-Click on Actions, Security and **_modify IAM role_**, **_update the IAM role_** which we create earlier.
+Click on **_Actions, Security_** and **_modify IAM role_**, **_update the IAM role_** which we create earlier.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/modify%20iam%20role.png)
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/update%20iam%20role.png)
 
 Now, we can read EC2 instance information assigned by IAM role. Don’t forget this is done by EIP and Internet access. Without Internet access, we cannot manage aws resource.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/before%20EIP%20disassociate.png)
 
-After detaching the Elastic IP, we are no longer access to Aws resource. For this reason, endpoint take a role in this chapter. **_VPC Endpoint_** is a service which allows you to access only AWS service and resource without Internet access. 
+_**After detaching the Elastic IP, we are no longer access**_ to AWS resource. For this reason, endpoint take a role in this chapter. **_VPC Endpoint_** is a service which allows you to access only AWS services and resources without Internet access. 
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/after%20EIP%20disassociate.png)
 
 Create the **_VPC Endpoint_** step by step like the following images.
