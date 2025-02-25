@@ -26,4 +26,4 @@ I have drawn this diagram in draw.io website. It is pretty simple and user famil
 Here is what we gonna do, 
 We are accessing the instance in public subnet, and we are going to access the private subnet from public instance. Assume that the private instance as a server that should not be access to the Internet but the server still require to use AWS services. This is why we gonna use VPC endpoint which will let you use aws services with Internet connectivity.
 ![image](https://github.com/user-attachments/assets/906f9c15-d6c8-4990-85b0-4245ad75de26)
-
+For the first thing , we will build new cloud environment for our Lab. You can use any CIDR range.
