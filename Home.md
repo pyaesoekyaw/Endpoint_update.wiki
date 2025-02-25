@@ -63,7 +63,7 @@ We will make one instance(ubuntu) inside public subnet. Following diagram show t
 The following diagram illustrates the _**Network settings**_ of the database (instance of private subnet). We don’t need public IP because we are going to access with our cloud environment, not our laptop directly.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/network%20setting%20of%20database%20Instance%20create.png)
 
-For the public instance, make sure you enable **_SSH Inbound Rule_** to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure make sure enable **_SSH Inbound Rule_** from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the _private key_ file manually to the instance.
+For the public instance, make sure you enable **_SSH Inbound Rule_** to the instance's **_Security groups_** from any network. For the database's **_Security group_**, make sure enable **_SSH Inbound Rule_** from only _**public instance’s private IP address**_. After accessing the Ubuntu (instance), copy the _private key_ file manually to the instance.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/copy%20pem%20key%20and.png)
 
 In ubuntu, we use `“vi”` to create and edit the document (private key file). Paste the key inside the file and save it.
@@ -75,7 +75,7 @@ At first, you might think we can access with private key and already configured 
 Guess what , No! It ain’t like the way it is. We need to give _**permission**_ on the document. The command gonna be “`chmod 400 singapore_key.pem`”. And then we can establish a SSH connection to the database.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/permission%20denied%20pem%20key.png)
 
-**_ Even our instance’s subnet connected to Internet Gateway, we couldn’t reach to the Internet without public IP address_**. Initially , we are going to attached _**Elastic IP address**_ with the instance so that we can detach the IP after _**AWS CLI**_ downloaded. **_Create Elastic IP_** and **_attach_** the instance under **_Actions_** tab.
+**_Even our instance’s subnet connected to Internet Gateway, we couldn’t reach to the Internet without public IP address_**. Initially , we are going to attached _**Elastic IP address**_ with the instance so that we can detach the IP after _**AWS CLI**_ downloaded. **_Create Elastic IP_** and **_attach_** the instance under **_Actions_** tab.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/associate%20EIP%20with%20instance%20-1.png)
 
 Now we see the EIP we create earlier was attached as a **_public IP_** which means we can access the Internet and can also download the AWS CLI. The command would be “  `$ sudo snap install aws-cli –classic` ”. You can check with “ $ `aws –version`”.
@@ -99,6 +99,7 @@ Create the **_VPC Endpoint_** step by step like the following images.
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/endpoint%20create.png)
 
 We intend to use EC2 service.
+
 ![](https://github.com/pyaesoekyaw/Endpoint_update/blob/main/wiki_images/create%20endpoint-1.png)
 
 Provide the service we desire to use for the project.
