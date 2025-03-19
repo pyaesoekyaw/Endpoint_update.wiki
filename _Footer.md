@@ -5,7 +5,7 @@ Hi, I'm **Pyae Soe Kyaw**, a passionate Computer Technology student from **Meikt
 
 ### 🌐 Connect with Me  
 - **LinkedIn**: [Pyae Soe Kyaw](https://www.linkedin.com/in/pyae-soe-kyaw-2a9962302/)  
-- **Email**: [your.email@example.com](mailto:pyaesoekyaw1123@gmail.com)  
+- **Email**: [pyaesoekyaw1123@gmail.com](mailto:pyaesoekyaw1123@gmail.com)  
 - **GitHub**: [pyae-soe-kyaw](https://github.com/pyaesoekyaw)  
 
 ### 🔧 Technologies I Work With  
